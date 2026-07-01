@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Impressão 3D Brasil — Ferramentas para quem imprime e vende</title>
+<meta name="description" content="Calculadora de preço e margem por peça, fornecedores de filamento nacional e radar de concorrência em marketplaces. Tudo num lugar só.">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .tools{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .tool .ico{font-size:30px}
+  .tool h3{font-size:19px;font-weight:700;margin:10px 0 6px}
+  .tool p{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .tool .go{color:var(--green);font-weight:700;font-size:13.5px}
+  .tool .bar{position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--green),transparent);opacity:0;transition:.2s}
+  .tool:hover .bar{opacity:1}
+  .stats{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:11px 16px}
+  .stat .n{font-size:20px;font-weight:800;color:var(--green)}
+  .stat .l{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Kit para quem imprime e vende · Brasil</div>
+    <h1>Kit <span class="g">Impressão 3D</span> Brasil</h1>
+    <p class="lead">3 ferramentas de bolso para quem produz em impressora 3D e vende em marketplace: descubra seu preço certo, ache filamento nacional mais barato e espione a concorrência ao vivo.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">R$</div><div class="l">Calculadora de margem</div></div>
+      <div class="stat"><div class="n">10+</div><div class="l">Fornecedores nacionais</div></div>
+      <div class="stat"><div class="n">Live</div><div class="l">Radar de concorrência</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid tools">
+    <a class="card tool" href="calculadora.html">
+      <div class="ico">🧮</div>
+      <h3>Calculadora de Preço &amp; Margem</h3>
+      <p>Coloque peso, tempo, energia e taxa do marketplace e descubra o preço mínimo, o preço ideal e quanto sobra no bolso por peça.</p>
+      <span class="go">Calcular meu preço →</span>
+      <div class="bar"></div>
+    </a>
+    <a class="card tool" href="fornecedores.html">
+      <div class="ico">🧵</div>
+      <h3>Fornecedores de Filamento</h3>
+      <p>Fabricantes nacionais e lojas de filamento (PLA, ABS, PETG, TPU, resina) com site direto. Compre da fábrica e derrube seu custo.</p>
+      <span class="go">Ver fornecedores →</span>
+      <div class="bar"></div>
+    </a>
+    <a class="card tool" href="radar.html">
+      <div class="ico">🎯</div>
+      <h3>Radar de Concorrência</h3>
+      <p>Um clique e você vê, ao vivo, quem está vendendo cada tipo de peça no Mercado Livre, Amazon, Shopee e Elo7 — com faixas de preço de mercado.</p>
+      <span class="go">Abrir radar →</span>
+      <div class="bar"></div>
+    </a>
+    <a class="card tool" href="https://nandovalle.github.io/bambu-lab-revendedores-brasil/" target="_blank" rel="noopener">
+      <div class="ico">🏬</div>
+      <h3>Revendedores Bambu Lab <span class="uf">BÔNUS</span></h3>
+      <p>Onde comprar impressora e peça oficial Bambu Lab no Brasil — 43 pontos com site, telefone e e-mail, filtrável por estado.</p>
+      <span class="go">Abrir lista →</span>
+      <div class="bar"></div>
+    </a>
+  </div>
+
+  <footer>
+    Feito para o pessoal que vive de impressão 3D · Dados de mercado atualizados em julho/2026 · Ferramentas gratuitas e sem cadastro.
+  </footer>
+</div>
+</body>
+</html>

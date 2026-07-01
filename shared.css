@@ -1,0 +1,34 @@
+:root{
+  --bg:#0b1512; --card:#12241d; --card2:#152b22; --line:#20493a;
+  --ink:#eaf5ef; --muted:#8fb3a3; --muted2:#6f9384;
+  --green:#00d155; --green-d:#00ae42; --glow:rgba(0,209,85,.25); --gold:#d8b35a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 80% -10%,#143026 0%,var(--bg) 55%) fixed;
+  color:var(--ink);min-height:100vh;line-height:1.5;padding-bottom:60px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0c2a1b,#0f3522 48%,#0a3d21);
+  border-bottom:1px solid var(--line);padding:38px 0 34px}
+header.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;
+  background:radial-gradient(circle at center,var(--glow),transparent 62%)}
+.back{display:inline-block;color:var(--muted);font-size:13px;margin-bottom:14px}
+.back:hover{color:var(--green)}
+.kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--green);font-weight:700}
+h1{font-size:34px;font-weight:800;margin:8px 0 8px;letter-spacing:-.5px;line-height:1.1}
+h1 .g{color:var(--green)}
+.lead{color:var(--muted);max-width:640px;font-size:15px}
+.grid{display:grid;gap:16px;margin-top:26px}
+.card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:14px;padding:18px;transition:.18s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:var(--green-d);box-shadow:0 12px 28px -12px rgba(0,0,0,.6)}
+.uf{background:rgba(0,209,85,.12);border:1px solid var(--line);color:var(--green);font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:7px;white-space:nowrap}
+footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted2);font-size:12.5px}
+.btn{display:inline-block;background:var(--green-d);color:#04140b;font-weight:700;padding:11px 18px;border-radius:10px;
+  border:1px solid var(--green);cursor:pointer;transition:.15s;font-size:14px}
+.btn:hover{background:var(--green);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--green);color:var(--green)}

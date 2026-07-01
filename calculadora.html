@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Preço e Margem — Impressão 3D</title>
+<meta name="description" content="Descubra o preço certo da sua peça impressa em 3D: custo de material, energia, refugo, taxa de marketplace e a margem que sobra no seu bolso.">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+  .panel{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:22px}
+  .panel h2{font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .panel .sub{color:var(--muted2);font-size:12px;margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .field .hint{color:var(--muted2);font-size:11px}
+  .inp{position:relative}
+  .inp input{width:100%;background:#0c1a15;border:1px solid var(--line);color:var(--ink);
+    padding:11px 12px 11px 12px;border-radius:10px;font-size:15px;outline:none;transition:.15s;font-variant-numeric:tabular-nums}
+  .inp input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--glow)}
+  .inp .suf{position:absolute;right:12px;top:11px;color:var(--muted2);font-size:13px;pointer-events:none}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sec{margin:20px 0 10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);border-left:3px solid var(--green-d);padding-left:8px}
+  /* results */
+  .result{position:sticky;top:20px}
+  .price-hero{text-align:center;padding:18px 0 6px}
+  .price-hero .lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .price-hero .big{font-size:46px;font-weight:800;color:var(--green);letter-spacing:-1px;line-height:1.1;margin-top:4px}
+  .price-hero .note{color:var(--muted2);font-size:12.5px;margin-top:4px}
+  .rows{margin-top:8px}
+  .r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .r .k{color:var(--muted)}
+  .r .v{font-weight:600;font-variant-numeric:tabular-nums}
+  .r.big{font-size:16px}
+  .r.big .v{color:var(--green)}
+  .r.warn .v{color:#ff7a7a}
+  .profit{background:rgba(0,209,85,.10);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px;text-align:center}
+  .profit .p{font-size:26px;font-weight:800;color:var(--green)}
+  .profit .l{font-size:12px;color:var(--muted);letter-spacing:.5px}
+  .profit.neg .p{color:#ff7a7a}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .pre{background:#0c1a15;border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer}
+  .pre:hover{border-color:var(--green);color:var(--green)}
+  @media(max-width:820px){.layout{grid-template-columns:1fr}.result{position:static}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html">← Kit Impressão 3D</a>
+    <div class="kicker">Ferramenta 1 · Precificação</div>
+    <h1>Calculadora de <span class="g">Preço &amp; Margem</span></h1>
+    <p class="lead">Pare de chutar preço. Coloque seus números e veja o custo real da peça, o preço mínimo pra não sair no prejuízo e quanto sobra no bolso depois da taxa do marketplace.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="presets">
+    <span style="color:var(--muted2);font-size:12px;align-self:center">Começar de um exemplo:</span>
+    <span class="pre" data-preset="chaveiro">Chaveiro pequeno</span>
+    <span class="pre" data-preset="decor">Peça de decoração</span>
+    <span class="pre" data-preset="tecnica">Peça técnica grande</span>
+  </div>
+
+  <div class="layout">
+    <!-- INPUTS -->
+    <div class="panel">
+      <h2>Seus números</h2>
+      <div class="sub">Mexa nos campos — o resultado atualiza sozinho.</div>
+
+      <div class="sec">Material</div>
+      <div class="cols2">
+        <div class="field"><label>Peso da peça</label><div class="inp"><input id="peso" type="number" value="35" min="0" step="1"><span class="suf">g</span></div></div>
+        <div class="field"><label>Preço do filamento</label><div class="inp"><input id="kg" type="number" value="120" min="0" step="1"><span class="suf">R$/kg</span></div></div>
+      </div>
+
+      <div class="sec">Impressão</div>
+      <div class="cols2">
+        <div class="field"><label>Tempo de impressão</label><div class="inp"><input id="horas" type="number" value="3.5" min="0" step="0.1"><span class="suf">h</span></div></div>
+        <div class="field"><label>Consumo da impressora</label><div class="inp"><input id="watts" type="number" value="120" min="0" step="10"><span class="suf">W</span></div></div>
+        <div class="field"><label>Preço da energia</label><div class="inp"><input id="kwh" type="number" value="0.95" min="0" step="0.05"><span class="suf">R$/kWh</span></div></div>
+        <div class="field"><label>Desgaste da máquina</label><div class="inp"><input id="deprec" type="number" value="0.50" min="0" step="0.1"><span class="suf">R$/h</span></div><span class="hint">manutenção + depreciação por hora</span></div>
+      </div>
+
+      <div class="sec">Acabamento &amp; envio</div>
+      <div class="cols2">
+        <div class="field"><label>Mão de obra / acabamento</label><div class="inp"><input id="mao" type="number" value="2.00" min="0" step="0.5"><span class="suf">R$</span></div></div>
+        <div class="field"><label>Embalagem</label><div class="inp"><input id="emb" type="number" value="1.50" min="0" step="0.5"><span class="suf">R$</span></div></div>
+        <div class="field"><label>Taxa de refugo / erro</label><div class="inp"><input id="refugo" type="number" value="8" min="0" max="90" step="1"><span class="suf">%</span></div><span class="hint">quantas impressões falham</span></div>
+      </div>
+
+      <div class="sec">Venda</div>
+      <div class="cols2">
+        <div class="field"><label>Taxa do marketplace</label><div class="inp"><input id="taxa" type="number" value="16" min="0" max="90" step="0.5"><span class="suf">%</span></div><span class="hint">ML clássico ~11-16%</span></div>
+        <div class="field"><label>Imposto (Simples)</label><div class="inp"><input id="imposto" type="number" value="6" min="0" max="50" step="0.5"><span class="suf">%</span></div></div>
+        <div class="field"><label>Margem de lucro desejada</label><div class="inp"><input id="margem" type="number" value="60" min="0" step="5"><span class="suf">%</span></div><span class="hint">sobre o custo total</span></div>
+        <div class="field"><label>Frete que VOCÊ paga</label><div class="inp"><input id="frete" type="number" value="0" min="0" step="1"><span class="suf">R$</span></div></div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="panel result">
+      <div class="price-hero">
+        <div class="lbl">Preço de venda sugerido</div>
+        <div class="big" id="precoVenda">R$ 0,00</div>
+        <div class="note" id="markup"></div>
+      </div>
+
+      <div class="rows">
+        <div class="r"><span class="k">Custo do material</span><span class="v" id="cMat">—</span></div>
+        <div class="r"><span class="k">Custo de energia</span><span class="v" id="cEne">—</span></div>
+        <div class="r"><span class="k">Desgaste da máquina</span><span class="v" id="cDep">—</span></div>
+        <div class="r"><span class="k">Acabamento + embalagem</span><span class="v" id="cAcab">—</span></div>
+        <div class="r"><span class="k">Ajuste por refugo</span><span class="v" id="cRef">—</span></div>
+        <div class="r big"><span class="k">Custo total por peça</span><span class="v" id="cTotal">—</span></div>
+        <div class="r"><span class="k">Preço mínimo (empate)</span><span class="v" id="pMin">—</span></div>
+        <div class="r"><span class="k">Taxas na venda (marketplace + imposto)</span><span class="v" id="cTax">—</span></div>
+      </div>
+
+      <div class="profit" id="profitBox">
+        <div class="p" id="lucro">R$ 0,00</div>
+        <div class="l">Lucro líquido por peça · <span id="margReal">0%</span> de margem real</div>
+      </div>
+      <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--muted2)" id="lote"></div>
+    </div>
+  </div>
+
+  <footer>
+    Estimativa para orientar sua precificação — ajuste às suas condições reais. Feito para quem vive de impressão 3D. Julho/2026.
+  </footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const brl=v=>"R$ "+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ids=["peso","kg","horas","watts","kwh","deprec","mao","emb","refugo","taxa","imposto","margem","frete"];
+const presets={
+  chaveiro:{peso:8,kg:120,horas:0.6,watts:110,kwh:0.95,deprec:0.5,mao:0.5,emb:0.8,refugo:6,taxa:16,imposto:6,margem:120,frete:0},
+  decor:{peso:35,kg:120,horas:3.5,watts:120,kwh:0.95,deprec:0.5,mao:2,emb:1.5,refugo:8,taxa:16,imposto:6,margem:60,frete:0},
+  tecnica:{peso:180,kg:150,horas:11,watts:150,kwh:0.95,deprec:0.8,mao:6,emb:3,refugo:12,taxa:14,imposto:6,margem:45,frete:0}
+};
+function apply(p){for(const k in p)$(k).value=p[k];calc();}
+
+function calc(){
+  const v=Object.fromEntries(ids.map(i=>[i,parseFloat($(i).value)||0]));
+  const mat=(v.peso/1000)*v.kg;
+  const ene=(v.watts/1000)*v.horas*v.kwh;
+  const dep=v.deprec*v.horas;
+  const acab=v.mao+v.emb;
+  const base=mat+ene+dep+acab+v.frete;
+  const ref=Math.min(v.refugo,90)/100;
+  const custoTotal=base/(1-ref);
+  const ajusteRefugo=custoTotal-base;
+
+  const margem=v.margem/100;
+  const precoAntesTaxa=custoTotal*(1+margem);
+  const taxaTotal=Math.min((v.taxa+v.imposto)/100,0.95);
+  const precoVenda=precoAntesTaxa/(1-taxaTotal);
+  const taxasReais=precoVenda*taxaTotal;
+  const lucro=precoVenda-custoTotal-taxasReais;
+  const margReal=precoVenda>0?(lucro/precoVenda*100):0;
+  const precoMin=custoTotal/(1-taxaTotal); // empate: cobre custo e taxas, lucro zero
+  const markup=custoTotal>0?(precoVenda/custoTotal):0;
+
+  $("cMat").textContent=brl(mat);
+  $("cEne").textContent=brl(ene);
+  $("cDep").textContent=brl(dep);
+  $("cAcab").textContent=brl(acab+v.frete);
+  $("cRef").textContent=brl(ajusteRefugo);
+  $("cTotal").textContent=brl(custoTotal);
+  $("pMin").textContent=brl(precoMin);
+  $("cTax").textContent=brl(taxasReais);
+  $("precoVenda").textContent=brl(precoVenda);
+  $("markup").textContent="Markup de "+markup.toFixed(2)+"x sobre o custo";
+  $("lucro").textContent=brl(lucro);
+  $("margReal").textContent=margReal.toFixed(0)+"%";
+  $("lote").textContent="Vendendo 50 peças/mês → lucro de "+brl(lucro*50)+"/mês";
+  $("profitBox").classList.toggle("neg",lucro<0);
+}
+ids.forEach(i=>$(i).addEventListener('input',calc));
+document.querySelectorAll('.pre').forEach(b=>b.onclick=()=>apply(presets[b.dataset.preset]));
+calc();
+</script>
+</body>
+</html>

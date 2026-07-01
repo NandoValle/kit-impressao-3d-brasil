@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar de Concorrencia - Impressao 3D em Marketplaces</title>
+<meta name="description" content="Veja ao vivo quem vende cada tipo de peca impressa em 3D no Mercado Livre, Amazon, Shopee e Elo7, com faixas de preco de mercado.">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .search{margin:24px 0 8px;position:relative}
+  .search input{width:100%;background:#0c1a15;border:1px solid var(--line);color:var(--ink);padding:14px 16px;border-radius:12px;font-size:16px;outline:none}
+  .search input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--glow)}
+  .mkts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 26px}
+  .mkt{flex:1;min-width:130px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 10px;cursor:pointer;transition:.15s;font-weight:700;font-size:14px}
+  .mkt:hover{border-color:var(--green);transform:translateY(-2px);color:var(--green)}
+  .mkt small{display:block;font-weight:400;color:var(--muted2);font-size:11px;margin-top:3px}
+  .seclabel{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green-d);font-weight:700;border-left:3px solid var(--green);padding-left:8px;margin:26px 0 14px}
+  .grid.nichos{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .niche h3{font-size:16px;font-weight:700;margin-bottom:3px}
+  .niche .price{color:var(--green);font-size:13px;font-weight:600;margin-bottom:8px}
+  .niche p{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+  .niche .links{display:flex;gap:6px;flex-wrap:wrap}
+  .niche .links a{font-size:11.5px;padding:5px 10px;border-radius:7px;background:#0c1a15;border:1px solid var(--line);color:var(--muted);transition:.15s}
+  .niche .links a:hover{border-color:var(--green);color:var(--green)}
+  .bench{width:100%;border-collapse:collapse;margin-top:6px}
+  .bench th{background:var(--green-d);color:#04140b;text-align:left;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:8px 10px}
+  .bench td{padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px}
+  .bench tr:nth-child(even){background:rgba(255,255,255,.02)}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .stat{flex:1;min-width:120px;background:rgba(0,209,85,.08);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .n{font-size:20px;font-weight:800;color:var(--green)}
+  .stat .l{font-size:11px;color:var(--muted);letter-spacing:.5px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Kit Impressao 3D</a>
+    <div class="kicker">Ferramenta 3 - Inteligencia</div>
+    <h1>Radar de <span class="g">Concorrencia</span></h1>
+    <p class="lead">Antes de listar um produto, veja quem ja vende e por quanto. Digite o que voce imprime e abra a concorrencia ao vivo em cada marketplace - ou clique nos nichos mais quentes.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="search"><input id="q" type="text" placeholder="Ex.: suporte de fone, vaso, action figure, organizador..." /></div>
+  <div class="mkts">
+    <div class="mkt" data-m="ml">Mercado Livre<small>o maior volume do Brasil</small></div>
+    <div class="mkt" data-m="amazon">Amazon<small>ticket mais alto</small></div>
+    <div class="mkt" data-m="shopee">Shopee<small>preco baixo / volume</small></div>
+    <div class="mkt" data-m="elo7">Elo7<small>autoral / personalizado</small></div>
+  </div>
+
+  <div class="seclabel">Nichos quentes - clique e veja a concorrencia agora</div>
+  <div class="grid nichos" id="nichos"></div>
+
+  <div class="seclabel">Faixas de preco de mercado (referencia)</div>
+  <table class="bench">
+    <thead><tr><th>Tipo de peca</th><th>Complexidade</th><th>Faixa de preco</th></tr></thead>
+    <tbody>
+      <tr><td>Chaveiro, gancho, suporte simples</td><td>Baixa</td><td>R$ 5 - R$ 15</td></tr>
+      <tr><td>Peca de decoracao, vaso, luminaria</td><td>Media</td><td>R$ 20 - R$ 50</td></tr>
+      <tr><td>Organizador, suporte tecnico, gadget</td><td>Media/Alta</td><td>R$ 30 - R$ 90</td></tr>
+      <tr><td>Escultura, action figure, peca grande</td><td>Alta</td><td>R$ 60 - R$ 150+</td></tr>
+    </tbody>
+  </table>
+  <div class="stats">
+    <div class="stat"><div class="n">300M+</div><div class="l">acessos/mes no Mercado Livre</div></div>
+    <div class="stat"><div class="n">50 mil+</div><div class="l">vendedores no Elo7</div></div>
+    <div class="stat"><div class="n">R$ 5-150</div><div class="l">faixa tipica por peca impressa</div></div>
+  </div>
+
+  <footer>As buscas abrem os sites oficiais em nova aba, com resultados ao vivo - o mercado muda todo dia. Referencias de preco: julho/2026.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const bases={
+  ml:t=>"https://lista.mercadolivre.com.br/"+encodeURIComponent(t),
+  amazon:t=>"https://www.amazon.com.br/s?k="+encodeURIComponent(t+" impressao 3d"),
+  shopee:t=>"https://shopee.com.br/search?keyword="+encodeURIComponent(t+" 3d"),
+  elo7:t=>"https://www.elo7.com.br/lista/"+encodeURIComponent(t)
+};
+function termo(){return ($("q").value.trim()||"impressao 3d");}
+document.querySelectorAll('.mkt').forEach(m=>m.onclick=()=>window.open(bases[m.dataset.m](termo()),'_blank'));
+$("q").addEventListener('keydown',e=>{if(e.key==="Enter")window.open(bases.ml(termo()),'_blank');});
+
+const N=[
+ {h:"Suportes e ganchos",p:"R$ 8 - R$ 30",d:"Suporte de fone, controle, celular, ganchos de parede. Alto giro, baixo custo de material.",q:"suporte impressao 3d"},
+ {h:"Decoracao e vasos",p:"R$ 20 - R$ 60",d:"Vasos, luminarias, quadros, pecas geometricas. Boa margem em cores e acabamentos diferentes.",q:"vaso decorativo 3d"},
+ {h:"Organizadores",p:"R$ 25 - R$ 80",d:"Organizador de gaveta, bancada, cabos, maquiagem. Nicho que aceita ticket maior.",q:"organizador impressao 3d"},
+ {h:"Action figures / colecionaveis",p:"R$ 40 - R$ 150",d:"Bonecos, bustos, miniaturas de games e animes. Ticket alto, cuidado com direitos autorais.",q:"action figure 3d"},
+ {h:"Utilidades geek / games",p:"R$ 15 - R$ 70",d:"Porta-controle, suporte de headset, itens tematicos. Publico que paga por exclusividade.",q:"geek impressao 3d"},
+ {h:"Pecas de reposicao",p:"R$ 10 - R$ 60",d:"Botoes, engrenagens, tampas, pecas que sumiram do mercado. Baixa concorrencia, alta recorrencia.",q:"peca reposicao 3d"},
+ {h:"Personalizados / brindes",p:"R$ 20 - R$ 100",d:"Nome, logo, lembrancinhas de festa e casamento. Forte no Elo7, margem alta.",q:"personalizado 3d"},
+ {h:"Ferramentas e gabaritos",p:"R$ 15 - R$ 80",d:"Gabaritos, suportes de bancada, jigs para oficina e artesanato. Cliente recorrente.",q:"gabarito impressao 3d"}
+];
+$("nichos").innerHTML=N.map(n=>
+  '<div class="card niche"><h3>'+n.h+'</h3><div class="price">'+n.p+'</div><p>'+n.d+'</p>'+
+  '<div class="links">'+
+   '<a href="'+bases.ml(n.q)+'" target="_blank" rel="noopener">Mercado Livre</a>'+
+   '<a href="'+bases.amazon(n.q)+'" target="_blank" rel="noopener">Amazon</a>'+
+   '<a href="'+bases.shopee(n.q)+'" target="_blank" rel="noopener">Shopee</a>'+
+   '<a href="'+bases.elo7(n.q)+'" target="_blank" rel="noopener">Elo7</a>'+
+  '</div></div>').join('');
+</script>
+</body>
+</html>

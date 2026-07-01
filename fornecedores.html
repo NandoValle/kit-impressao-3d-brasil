@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fornecedores de Filamento Nacional - Impressao 3D Brasil</title>
+<meta name="description" content="Fabricantes e lojas de filamento para impressao 3D no Brasil: PLA, ABS, PETG, TPU, resina.">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 20px}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:6px 13px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--green-d);color:var(--ink)}
+  .chip.active{background:var(--green-d);border-color:var(--green);color:#04140b;font-weight:700}
+  .grid.forn{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .card h3{font-size:18px;font-weight:700}
+  .tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+  .tag.fab{background:rgba(0,209,85,.14);color:var(--green);border:1px solid var(--line)}
+  .tag.loja{background:rgba(216,179,90,.14);color:var(--gold);border:1px solid var(--line)}
+  .card .desc{color:var(--muted);font-size:13px;margin:9px 0 12px}
+  .mats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .mat{background:#0c1a15;border:1px solid var(--line);color:var(--muted2);font-size:11px;padding:2px 8px;border-radius:6px}
+  .loc{color:var(--muted2);font-size:12px;margin-bottom:12px}
+  .visit{color:var(--green);font-weight:700;font-size:13.5px}
+  .note{background:rgba(216,179,90,.08);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:22px 0;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Kit Impressao 3D</a>
+    <div class="kicker">Ferramenta 2 - Insumos</div>
+    <h1>Fornecedores de <span class="g">Filamento Nacional</span></h1>
+    <p class="lead">Comprar da fabrica derruba seu custo por peca - e custo menor e margem maior. Aqui estao os principais fabricantes e lojas de filamento e resina do Brasil.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="filters" id="filters"></div>
+  <div class="grid forn" id="grid"></div>
+  <div class="note">
+    <b>Dica de compra:</b> peca amostra antes de fechar volume, compare o preco <b>por quilo com frete incluso</b> (nao so a etiqueta) e negocie desconto por caixa fechada. Comprar direto de fabricante costuma sair 20-40% mais barato que revenda. <br><small>Contatos e catalogo mudam - confirme sempre no site oficial antes de fechar pedido.</small>
+  </div>
+  <footer>Lista informativa de fornecedores nacionais - Sem vinculo comercial - Atualizado em julho/2026.</footer>
+</div>
+<script>
+const F=[
+ {n:"Voolt3D",tipo:"fab",loc:"Fabricante nacional",desc:"Uma das maiores fabricantes nacionais de filamento, com uma das maiores cartelas de cores do pais. Linha 100% produzida no Brasil.",mats:["PLA","PETG","ABS","Velvet","V-Silk"],s:"https://voolt3d.com.br/",st:"voolt3d.com.br"},
+ {n:"3D Fila",tipo:"fab",loc:"Betim / MG - desde 2013 - ISO 9001",desc:"Fabricante de filamento e resina com uma das maiores linhas do mercado e controle de qualidade certificado.",mats:["PLA","PETG","ABS","Flex","Nylon","Tritan","Resina"],s:"https://3dfila.com.br/",st:"3dfila.com.br"},
+ {n:"National3D",tipo:"fab",loc:"Loja de fabrica oficial",desc:"Industria brasileira de filamentos. Venda direta de fabrica com bom custo-beneficio.",mats:["PLA","ABS","PETG","TPU","Nylon"],s:"https://www.lojanational3d.com.br/",st:"lojanational3d.com.br"},
+ {n:"Brasfila",tipo:"fab",loc:"Fabricante nacional",desc:"Producao de filamentos de alta qualidade, com foco em consistencia de diametro e cor.",mats:["PLA Premium","PETG"],s:"https://www.brasfila.com.br/",st:"brasfila.com.br"},
+ {n:"Filamentos 3D Brasil (F3D)",tipo:"loja",loc:"Loja online nacional",desc:"Loja com foco em custo-beneficio, filamentos premium e variedade de cores.",mats:["PLA Premium","ABS Premium","PETG"],s:"https://www.filamentos3dbrasil.com.br/",st:"filamentos3dbrasil.com.br"},
+ {n:"3D Lab",tipo:"loja",loc:"Belo Horizonte / MG",desc:"Loja e fabricante com linha propria de filamento, alem de impressoras. Revenda oficial Bambu Lab.",mats:["PLA","ABS","PETG","Flex"],s:"https://3dlab.com.br/",st:"3dlab.com.br"},
+ {n:"GTMax 3D",tipo:"loja",loc:"Americana / SP",desc:"Fabricante de impressoras e filamentos nacionais, com linha ampla e suporte. Revenda oficial Bambu Lab.",mats:["PLA","ABS","PETG","Flex"],s:"https://www.gtmax3d.com.br/",st:"gtmax3d.com.br"},
+ {n:"Sethi3D",tipo:"loja",loc:"Campinas / SP",desc:"Fabricante de impressoras e filamentos, tradicional no mercado nacional. Revenda oficial Bambu Lab.",mats:["PLA","ABS","PETG"],s:"https://www.sethi3d.com.br/",st:"sethi3d.com.br"},
+ {n:"Cliever",tipo:"loja",loc:"Belo Horizonte / MG",desc:"Marca nacional consolidada de impressoras e insumos, com filamentos proprios.",mats:["PLA","ABS"],s:"https://www.cliever.com/",st:"cliever.com"},
+ {n:"MakerHero",tipo:"loja",loc:"Palhoca / SC",desc:"Loja ampla de eletronica e impressao 3D, com filamentos de varias marcas. Revenda oficial Bambu Lab.",mats:["PLA","ABS","PETG","TPU"],s:"https://www.makerhero.com/",st:"makerhero.com"},
+ {n:"eSUN (distribuidores BR)",tipo:"loja",loc:"Marca importada - revenda nacional",desc:"Marca importada muito usada por quem produz em escala. Boa relacao custo/qualidade em PLA+ e PETG.",mats:["PLA+","PETG","ABS+","TPU"],s:"https://www.esun3d.com/",st:"esun3d.com"},
+ {n:"Leroy Merlin",tipo:"loja",loc:"Varejo nacional (lojas + online)",desc:"Reposicao rapida presencial para quem precisa de filamento com urgencia, sem esperar frete.",mats:["PLA","ABS"],s:"https://www.leroymerlin.com.br/filamentos-3d",st:"leroymerlin.com.br"}
+];
+const grid=document.getElementById('grid'), filters=document.getElementById('filters');
+let f="TODOS";
+const opts=[["TODOS","Todos"],["fab","Fabricantes nacionais"],["loja","Lojas / revendas"]];
+filters.innerHTML=opts.map(o=>'<span class="chip'+(o[0]==="TODOS"?" active":"")+'" data-f="'+o[0]+'">'+o[1]+'</span>').join('');
+filters.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filters.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');f=c.dataset.f;render();});
+function render(){
+  const list=F.filter(x=>f==="TODOS"||x.tipo===f);
+  grid.innerHTML=list.map(x=>
+    '<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3>'+x.n+'</h3><span class="tag '+x.tipo+'">'+(x.tipo==="fab"?"FABRICA":"LOJA")+'</span></div>'+
+    '<div class="loc">'+x.loc+'</div><div class="desc">'+x.desc+'</div>'+
+    '<div class="mats">'+x.mats.map(m=>'<span class="mat">'+m+'</span>').join('')+'</div>'+
+    '<a class="visit" href="'+x.s+'" target="_blank" rel="noopener">Abrir '+x.st+' &rarr;</a></div>').join('');
+}
+render();
+</script>
+</body>
+</html>
