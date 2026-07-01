@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Comissao Logzz - Impressao 3D</title>
+<meta name="description" content="Descubra quanto de comissao voce pode dar aos afiliados na Logzz e ainda lucrar em cada venda com pagamento na entrega.">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px;align-items:start}
+  .panel{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:22px}
+  .panel h2{font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .panel .sub{color:var(--muted2);font-size:12px;margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .field .hint{color:var(--muted2);font-size:11px}
+  .inp input{width:100%;background:#0c1a15;border:1px solid var(--line);color:var(--ink);padding:11px 12px;border-radius:10px;font-size:15px;outline:none;font-variant-numeric:tabular-nums}
+  .inp input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--glow)}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .slider label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .slider label b{color:var(--green);font-size:15px}
+  input[type=range]{width:100%;accent-color:var(--green-d)}
+  .result{position:sticky;top:20px}
+  .hero-n{text-align:center;padding:14px 0 6px}
+  .hero-n .lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .hero-n .big{font-size:44px;font-weight:800;color:var(--green);letter-spacing:-1px;margin-top:4px}
+  .hero-n .neg{color:#ff7a7a}
+  .hero-n .note{color:var(--muted2);font-size:12.5px;margin-top:4px}
+  .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .r .k{color:var(--muted)} .r .v{font-weight:600;font-variant-numeric:tabular-nums}
+  .r .aff{color:var(--gold)}
+  .proj{background:rgba(0,209,85,.10);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;text-align:center}
+  .proj .p{font-size:24px;font-weight:800;color:var(--green)}
+  .proj .l{font-size:12px;color:var(--muted)}
+  .warn{background:rgba(216,179,90,.08);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-top:14px;color:var(--muted);font-size:11.5px}
+  @media(max-width:820px){.layout{grid-template-columns:1fr}.result{position:static}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Kit Impressao 3D</a>
+    <div class="kick" style="font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--green);font-weight:700">Ferramenta 4 - Afiliados</div>
+    <h1>Simulador de <span class="g">Comissao Logzz</span></h1>
+    <p class="lead">Na Logzz (pagamento na entrega), comissao alta nao e custo - e combustivel: quanto mais voce da, mais afiliado vende. Veja quanto voce pode dar e ainda lucrar em cada venda.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div class="layout">
+    <div class="panel">
+      <h2>Seus numeros</h2>
+      <div class="sub">Ajuste e veja o resultado na hora.</div>
+      <div class="cols2">
+        <div class="field"><label>Preco ao cliente</label><div class="inp"><input id="preco" type="number" value="97" min="0" step="1"></div><span class="hint">R$ - preco de venda</span></div>
+        <div class="field"><label>Custo da peca</label><div class="inp"><input id="custo" type="number" value="12" min="0" step="1"></div><span class="hint">R$ - material+energia+tempo</span></div>
+      </div>
+      <div class="cols2">
+        <div class="field"><label>Taxa Logzz + logistica</label><div class="inp"><input id="taxa" type="number" value="20" min="0" step="0.5"></div><span class="hint">% do preco (confirmar real)</span></div>
+        <div class="field"><label>Nao-recebimento (COD)</label><div class="inp"><input id="falha" type="number" value="10" min="0" max="60" step="1"></div><span class="hint">% de entregas que falham</span></div>
+      </div>
+      <div class="field slider">
+        <label>Comissao do afiliado <b id="comLbl">30%</b></label>
+        <input id="com" type="range" min="0" max="60" value="30" step="1">
+      </div>
+      <div class="field"><label>Vendas por mes (estimativa)</label><div class="inp"><input id="qtd" type="number" value="100" min="0" step="10"></div></div>
+    </div>
+
+    <div class="panel result">
+      <div class="hero-n">
+        <div class="lbl">Sobra pro produtor / venda</div>
+        <div class="big" id="lucro">R$ 0,00</div>
+        <div class="note" id="markup"></div>
+      </div>
+      <div class="r"><span class="k">Preco ao cliente</span><span class="v" id="rPreco">-</span></div>
+      <div class="r"><span class="k">- Custo da peca</span><span class="v" id="rCusto">-</span></div>
+      <div class="r"><span class="k">- Taxa Logzz + logistica</span><span class="v" id="rTaxa">-</span></div>
+      <div class="r"><span class="k aff">- Comissao do afiliado</span><span class="v aff" id="rCom">-</span></div>
+      <div class="r"><span class="k">- Perda por nao-recebimento</span><span class="v" id="rFalha">-</span></div>
+      <div class="proj" id="projBox">
+        <div class="p" id="proj">R$ 0,00</div>
+        <div class="l">Lucro liquido no mes (com <span id="qtdLbl">100</span> vendas)</div>
+      </div>
+      <div class="warn" id="afWarn"></div>
+    </div>
+  </div>
+  <footer>Numeros de taxa e nao-recebimento sao estimativas - confirme com a Logzz. Julho/2026.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const brl=v=>"R$ "+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ids=["preco","custo","taxa","falha","com","qtd"];
+function calc(){
+  const preco=+$("preco").value||0, custo=+$("custo").value||0;
+  const taxaP=(+$("taxa").value||0)/100, falhaP=Math.min(+$("falha").value||0,60)/100;
+  const comP=(+$("com").value||0)/100, qtd=+$("qtd").value||0;
+  $("comLbl").textContent=(comP*100).toFixed(0)+"%";
+  $("qtdLbl").textContent=qtd;
+  const taxa=preco*taxaP, com=preco*comP;
+  const brutoOK=preco-custo-taxa-com;          // venda entregue e paga
+  const perdaFalha=falhaP*custo;               // pecas impressas que nao foram pagas (custo perdido)
+  const liquido=brutoOK*(1-falhaP)-perdaFalha; // media por tentativa de venda
+  const markup=custo>0?(preco/custo).toFixed(1):"-";
+  $("rPreco").textContent=brl(preco);
+  $("rCusto").textContent="- "+brl(custo);
+  $("rTaxa").textContent="- "+brl(taxa);
+  $("rCom").textContent="- "+brl(com);
+  $("rFalha").textContent="- "+brl(perdaFalha+brutoOK*falhaP);
+  $("lucro").textContent=brl(liquido);
+  $("lucro").className="big"+(liquido<0?" neg":"");
+  $("markup").textContent="Preco = "+markup+"x o custo da peca";
+  $("proj").textContent=brl(liquido*qtd);
+  $("projBox").style.opacity=liquido<0?"0.6":"1";
+  let msg;
+  if(comP>=0.35) msg="Comissao de imã: nesse patamar afiliado bom prioriza sua oferta. Volume tende a explodir.";
+  else if(comP>=0.25) msg="Comissao atrativa: competitiva o suficiente pra atrair afiliado sem apertar demais a margem.";
+  else msg="Comissao conservadora: protege margem, mas pode nao chamar atencao do afiliado. Suba se quiser volume.";
+  if(liquido<0) msg="No vermelho: com esse preco/custo nao sobra. Suba o preco, baixe o custo ou reduza a comissao.";
+  $("afWarn").textContent=msg;
+}
+ids.forEach(i=>$(i).addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
